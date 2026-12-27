@@ -8,7 +8,7 @@ class GridViewPage extends StatelessWidget {
   Widget build(BuildContext context) {
     List<String> productNames = [
       "iPhone 18 Pro",
-      "Sony Headphone",
+      "Samsung Headphone",
     ];
 
     List<String> productPrices = [

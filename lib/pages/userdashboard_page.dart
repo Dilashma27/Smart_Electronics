@@ -66,7 +66,7 @@ class _UserdashboardPageState extends State<UserdashboardPage> {
   @override
   Widget build(BuildContext context) {
     List<String> names = [
-      "Sony Headphone",
+      "Samsung Headphone",
       "iPad Air",
       "JBL Speaker",
       "iPhone 18 Pro",
@@ -74,7 +74,7 @@ class _UserdashboardPageState extends State<UserdashboardPage> {
 
     List<String> prices = [
       "Rs. 85,000",
-      "Rs. 10,000",
+      "Rs. 50,000",
       "Rs. 12,500",
       "Rs. 245,000",
     ];
