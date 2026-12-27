@@ -1,4 +1,3 @@
-
 import 'package:material_ui/material_ui.dart';
 import 'package:smart_electronics/pages/gridview_page.dart';
 
@@ -12,12 +11,40 @@ class UserdashboardPage extends StatefulWidget {
 class _UserdashboardPageState extends State<UserdashboardPage> {
   int selectedIndex = 0;
 
+  final ScrollController _recommendedController = ScrollController();
+
   void changePage(int index) {
     setState(() {
       selectedIndex = index;
     });
   }
+  void scrollRecommended(double position) {
+    if (_recommendedController.hasClients) {
+      double nextPosition = _recommendedController.offset + position;
 
+      if (nextPosition < 0) {
+        nextPosition = 0;
+      }
+
+      if (nextPosition > _recommendedController.position.maxScrollExtent) {
+        nextPosition = _recommendedController.position.maxScrollExtent;
+      }
+
+      _recommendedController.animateTo(
+        nextPosition,
+        duration: Duration(milliseconds: 400),
+        curve: Curves.easeInOut,
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    _recommendedController.dispose();
+    super.dispose();
+  }
+
+ 
   Widget categoryItem(IconData icon, String name) {
     return Column(
       children: [
@@ -28,11 +55,7 @@ class _UserdashboardPageState extends State<UserdashboardPage> {
             color: Color(0xFFEAF1FA),
             borderRadius: BorderRadius.circular(12),
           ),
-          child: Icon(
-            icon,
-            color: Color(0xFF1764C0),
-            size: 26,
-          ),
+          child: Icon(icon, color: Color(0xFF1764C0)),
         ),
         SizedBox(height: 8),
         Text(name, style: TextStyle(fontSize: 10)),
@@ -42,19 +65,39 @@ class _UserdashboardPageState extends State<UserdashboardPage> {
 
   @override
   Widget build(BuildContext context) {
+    List<String> names = [
+      "Sony Headphone",
+      "iPad Air",
+      "JBL Speaker",
+      "iPhone 18 Pro",
+    ];
+
+    List<String> prices = [
+      "Rs. 85,000",
+      "Rs. 10,000",
+      "Rs. 12,500",
+      "Rs. 245,000",
+    ];
+
+    List<String> images = [
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjKMNQWvz_x7YNqhmcVB2UMY5_qvvAvFeF-P3OwJnnrg&s=10",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUTI47rbT08KwT0sOPz9uC-YQdsWOdln94ts-51h0bUA&s=10",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNn8KFk20gEUQ-qC1WgMZrhp9eIJAcfoG7t78sZSnTZg&s",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_u9i4Y_SKEH8nPXU2eQcXrtQU4ewq2Fg7TGdrYXSWDQ&s=10",
+    ];
+
     return Scaffold(
       backgroundColor: Colors.white,
 
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
-            padding: EdgeInsets.all(20),
+            padding: EdgeInsets.fromLTRB(18, 12, 18, 20),
 
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-
-                // Welcome Section
+                
                 Row(
                   children: [
                     Expanded(
@@ -66,10 +109,12 @@ class _UserdashboardPageState extends State<UserdashboardPage> {
                             style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.bold,
-                              color: Colors.blue,
+                              color: Color(0xFF1764C0),
                             ),
                           ),
+
                           SizedBox(height: 5),
+
                           Text(
                             "Hi Dilashma",
                             style: TextStyle(
@@ -77,7 +122,9 @@ class _UserdashboardPageState extends State<UserdashboardPage> {
                               fontWeight: FontWeight.bold,
                             ),
                           ),
+
                           SizedBox(height: 5),
+
                           Text(
                             "What smart devices are you looking for today?",
                             style: TextStyle(fontSize: 12),
@@ -85,16 +132,19 @@ class _UserdashboardPageState extends State<UserdashboardPage> {
                         ],
                       ),
                     ),
-                    CircleAvatar(
-                      backgroundColor: Color(0xFFEAF1FA),
-                      child: Icon(Icons.person, color: Colors.blue),
+                    ClipOval(
+                      child: Image.asset(
+                        'assets/images/img1.jpg',
+                        width: 46,
+                        height: 46,
+                        fit: BoxFit.cover,
+                      ),
                     ),
                   ],
                 ),
 
                 SizedBox(height: 20),
 
-                // Search Bar
                 Container(
                   height: 45,
                   padding: EdgeInsets.symmetric(horizontal: 12),
@@ -106,6 +156,7 @@ class _UserdashboardPageState extends State<UserdashboardPage> {
                     children: [
                       Icon(Icons.search, color: Colors.grey),
                       SizedBox(width: 8),
+
                       Expanded(
                         child: TextField(
                           decoration: InputDecoration(
@@ -116,6 +167,7 @@ class _UserdashboardPageState extends State<UserdashboardPage> {
                           ),
                         ),
                       ),
+
                       Icon(Icons.mic_none, color: Colors.grey),
                       SizedBox(width: 10),
                       Icon(Icons.tune, color: Color(0xFF1764C0)),
@@ -125,18 +177,13 @@ class _UserdashboardPageState extends State<UserdashboardPage> {
 
                 SizedBox(height: 25),
 
-                // Categories Heading
                 Text(
                   "Shop by Category",
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
 
                 SizedBox(height: 15),
 
-                // Categories Row
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -148,23 +195,132 @@ class _UserdashboardPageState extends State<UserdashboardPage> {
                   ],
                 ),
 
-                SizedBox(height: 30),
+                SizedBox(height: 25),
 
-                // Flash Deals and Product Grid
                 GridViewPage(),
+
+                SizedBox(height: 25),
+
+                Text(
+                  "Recommended for You",
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                ),
+
+                SizedBox(height: 12),
+
+                SizedBox(
+                  height: 190,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      // Product List
+                      ListView.builder(
+                        controller: _recommendedController,
+                        scrollDirection: Axis.horizontal,
+                        padding: EdgeInsets.symmetric(horizontal: 30),
+                        itemCount: names.length,
+
+                        itemBuilder: (context, index) {
+                          return Container(
+                            width: 145,
+                            margin: EdgeInsets.only(right: 12),
+                            padding: EdgeInsets.all(10),
+
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(color: Color(0xFFEAF1FA)),
+                            ),
+
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(10),
+                                    child: Image.network(
+                                      images[index],
+                                      width: double.infinity,
+                                      fit: BoxFit.contain,
+                                    ),
+                                  ),
+                                ),
+
+                                SizedBox(height: 8),
+
+                                Text(
+                                  names[index],
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+
+                                SizedBox(height: 5),
+
+                                Text(
+                                  prices[index],
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: Colors.blue,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          );
+                        },
+                      ),
+
+                      Positioned(
+                        left: 0,
+                        child: IconButton(
+                          onPressed: () {
+                            scrollRecommended(-160);
+                          },
+                          icon: Icon(
+                            Icons.arrow_back_ios,
+                            size: 16,
+                            color: Color(0xFF1764C0),
+                          ),
+                          style: IconButton.styleFrom(
+                            backgroundColor: Colors.white,
+                          ),
+                        ),
+                      ),
+
+                      Positioned(
+                        right: 0,
+                        child: IconButton(
+                          onPressed: () {
+                            scrollRecommended(160);
+                          },
+                          icon: Icon(
+                            Icons.arrow_forward_ios,
+                            size: 16,
+                            color: Color(0xFF1764C0),
+                          ),
+                          style: IconButton.styleFrom(
+                            backgroundColor: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ],
             ),
           ),
         ),
       ),
 
-      // Bottom Navigation Bar
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: selectedIndex,
         onTap: changePage,
         type: BottomNavigationBarType.fixed,
-        selectedItemColor: Colors.blue,
-        unselectedItemColor: Colors.grey,
+        selectedItemColor: Color(0xFF1764C0),
+        unselectedItemColor: Colors.black,
+
         items: [
           BottomNavigationBarItem(
             icon: Icon(Icons.home_outlined),

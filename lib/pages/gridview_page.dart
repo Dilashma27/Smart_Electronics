@@ -34,14 +34,7 @@ class GridViewPage extends StatelessWidget {
                 fontWeight: FontWeight.bold,
               ),
             ),
-            Text(
-              "See All",
-              style: TextStyle(
-                fontSize: 12,
-                color: Color(0xFF1764C0),
-                fontWeight: FontWeight.bold,
-              ),
-            ),
+            
           ],
         ),
 
