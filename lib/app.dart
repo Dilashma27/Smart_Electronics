@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:smart_electronics/pages/category_page.dart';
+import 'package:smart_electronics/pages/userdashboard_page.dart';
+import 'package:smart_electronics/theme/app_theme.dart';
 
 
 class MyApp extends StatelessWidget {
@@ -10,7 +11,8 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Smart Electronics',
-      home: const CategoryPage(),
+      theme: AppTheme.lightTheme,
+      home: const UserdashboardPage(),
       // routes : {
       //   '/login':(context) => const LoginPage(),
       // }

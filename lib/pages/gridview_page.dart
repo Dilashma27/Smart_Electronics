@@ -42,7 +42,7 @@ class GridViewPage extends StatelessWidget {
 
         Text(
           "Offers you don't want to miss",
-          style: TextStyle(fontSize: 12, color: Colors.grey),
+          style: TextStyle(fontSize: 12, color: Colors.black),
         ),
 
         SizedBox(height: 15),

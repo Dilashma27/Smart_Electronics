@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:smart_electronics/models/product_model.dart';
+import 'package:smart_electronics/pages/category_page.dart';
 import 'package:smart_electronics/pages/gridview_page.dart';
 
 class UserdashboardPage extends StatefulWidget {
@@ -18,6 +20,7 @@ class _UserdashboardPageState extends State<UserdashboardPage> {
       selectedIndex = index;
     });
   }
+
   void scrollRecommended(double position) {
     if (_recommendedController.hasClients) {
       double nextPosition = _recommendedController.offset + position;
@@ -44,7 +47,6 @@ class _UserdashboardPageState extends State<UserdashboardPage> {
     super.dispose();
   }
 
- 
   Widget categoryItem(IconData icon, String name) {
     return Column(
       children: [
@@ -65,254 +67,265 @@ class _UserdashboardPageState extends State<UserdashboardPage> {
 
   @override
   Widget build(BuildContext context) {
-    List<String> names = [
-      "Samsung Headphone",
-      "iPad Air",
-      "JBL Speaker",
-      "iPhone 18 Pro",
-    ];
-
-    List<String> prices = [
-      "Rs. 85,000",
-      "Rs. 50,000",
-      "Rs. 12,500",
-      "Rs. 245,000",
-    ];
-
-    List<String> images = [
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjKMNQWvz_x7YNqhmcVB2UMY5_qvvAvFeF-P3OwJnnrg&s=10",
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUTI47rbT08KwT0sOPz9uC-YQdsWOdln94ts-51h0bUA&s=10",
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNn8KFk20gEUQ-qC1WgMZrhp9eIJAcfoG7t78sZSnTZg&s",
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_u9i4Y_SKEH8nPXU2eQcXrtQU4ewq2Fg7TGdrYXSWDQ&s=10",
+    List<ProductModel> products = [
+      ProductModel(
+        name: 'Samsung Headphone',
+        brand: 'Samsung',
+        price: 'Rs. 85,000',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjKMNQWvz_x7YNqhmcVB2UMY5_qvvAvFeF-P3OwJnnrg&s=10',
+      ),
+      ProductModel(
+        name: 'iPad Air',
+        brand: 'Apple',
+        price: 'Rs. 50,000',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUTI47rbT08KwT0sOPz9uC-YQdsWOdln94ts-51h0bUA&s=10',
+      ),
+      ProductModel(
+        name: 'JBL Speaker',
+        brand: 'Samsung',
+        price: 'Rs. 12,500',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNn8KFk20gEUQ-qC1WgMZrhp9eIJAcfoG7t78sZSnTZg&s',
+      ),
+      ProductModel(
+        name: 'iPhone 18 Pro',
+        brand: 'Apple',
+        price: 'Rs. 245,000',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_u9i4Y_SKEH8nPXU2eQcXrtQU4ewq2Fg7TGdrYXSWDQ&s=10',
+      ),
     ];
 
     return Scaffold(
       backgroundColor: Colors.white,
-
-      body: SafeArea(
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: EdgeInsets.fromLTRB(18, 12, 18, 20),
-
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                
-                Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            "SMART ELECTRONICS",
-                            style: TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.bold,
-                              color: Color(0xFF1764C0),
-                            ),
-                          ),
-
-                          SizedBox(height: 5),
-
-                          Text(
-                            "Hi Dilashma",
-                            style: TextStyle(
-                              fontSize: 21,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-
-                          SizedBox(height: 5),
-
-                          Text(
-                            "What smart devices are you looking for today?",
-                            style: TextStyle(fontSize: 12),
-                          ),
-                        ],
-                      ),
-                    ),
-                    ClipOval(
-                      child: Image.asset(
-                        'assets/images/img1.jpg',
-                        width: 46,
-                        height: 46,
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                  ],
-                ),
-
-                SizedBox(height: 20),
-
-                Container(
-                  height: 45,
-                  padding: EdgeInsets.symmetric(horizontal: 12),
-                  decoration: BoxDecoration(
-                    color: Color(0xFFF5F6F8),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Row(
+      body: switch (selectedIndex) {
+        // Home Page
+        0 => SafeArea(
+          child: SingleChildScrollView(
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(18, 12, 18, 20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
                     children: [
-                      Icon(Icons.search, color: Colors.grey),
-                      SizedBox(width: 8),
-
                       Expanded(
-                        child: TextField(
-                          decoration: InputDecoration(
-                            hintText: "Search iPhone 15 Pro, M3 MacBook",
-                            hintStyle: TextStyle(fontSize: 12),
-                            border: InputBorder.none,
-                            isDense: true,
-                          ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "SMART ELECTRONICS",
+                              style: TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.bold,
+                                color: Color(0xFF1764C0),
+                              ),
+                            ),
+
+                            SizedBox(height: 5),
+
+                            Text(
+                              "Hi Dilashma",
+                              style: TextStyle(
+                                fontSize: 21,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+
+                            SizedBox(height: 5),
+
+                            Text(
+                              "What smart devices are you looking for today?",
+                              style: TextStyle(fontSize: 12),
+                            ),
+                          ],
                         ),
                       ),
-
-                      Icon(Icons.mic_none, color: Colors.grey),
-                      SizedBox(width: 10),
-                      Icon(Icons.tune, color: Color(0xFF1764C0)),
+                      ClipOval(
+                        child: Image.asset(
+                          'assets/images/img1.jpg',
+                          width: 46,
+                          height: 46,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
                     ],
                   ),
-                ),
 
-                SizedBox(height: 25),
+                  SizedBox(height: 20),
 
-                Text(
-                  "Shop by Category",
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                ),
+                  Container(
+                    height: 45,
+                    padding: EdgeInsets.symmetric(horizontal: 12),
+                    decoration: BoxDecoration(
+                      color: Color(0xFFF5F6F8),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(Icons.search, color: Colors.grey),
+                        SizedBox(width: 8),
 
-                SizedBox(height: 15),
-
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    categoryItem(Icons.smartphone, "Phones"),
-                    categoryItem(Icons.laptop, "Laptops"),
-                    categoryItem(Icons.home_outlined, "Smart Home"),
-                    categoryItem(Icons.headphones, "Audio"),
-                    categoryItem(Icons.watch, "Wearables"),
-                  ],
-                ),
-
-                SizedBox(height: 25),
-
-                GridViewPage(),
-
-                SizedBox(height: 25),
-
-                Text(
-                  "Recommended for You",
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                ),
-
-                SizedBox(height: 12),
-
-                SizedBox(
-                  height: 190,
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      // Product List
-                      ListView.builder(
-                        controller: _recommendedController,
-                        scrollDirection: Axis.horizontal,
-                        padding: EdgeInsets.symmetric(horizontal: 30),
-                        itemCount: names.length,
-
-                        itemBuilder: (context, index) {
-                          return Container(
-                            width: 145,
-                            margin: EdgeInsets.only(right: 12),
-                            padding: EdgeInsets.all(10),
-
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(12),
-                              border: Border.all(color: Color(0xFFEAF1FA)),
+                        Expanded(
+                          child: TextField(
+                            decoration: InputDecoration(
+                              hintText: "Search iPhone 15 Pro, M3 MacBook",
+                              hintStyle: TextStyle(fontSize: 12),
+                              border: InputBorder.none,
+                              isDense: true,
                             ),
+                          ),
+                        ),
 
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Expanded(
-                                  child: ClipRRect(
-                                    borderRadius: BorderRadius.circular(10),
-                                    child: Image.network(
-                                      images[index],
-                                      width: double.infinity,
-                                      fit: BoxFit.contain,
+                        Icon(Icons.mic_none, color: Colors.grey),
+                        SizedBox(width: 10),
+                        Icon(Icons.tune, color: Color(0xFF1764C0)),
+                      ],
+                    ),
+                  ),
+
+                  SizedBox(height: 25),
+
+                  Text(
+                    "Shop by Category",
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  ),
+
+                  SizedBox(height: 15),
+
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      categoryItem(Icons.smartphone, "Phones"),
+                      categoryItem(Icons.laptop, "Laptops"),
+                      categoryItem(Icons.home_outlined, "Smart Home"),
+                      categoryItem(Icons.headphones, "Audio"),
+                      categoryItem(Icons.watch, "Wearables"),
+                    ],
+                  ),
+
+                  SizedBox(height: 25),
+
+                  GridViewPage(),
+
+                  SizedBox(height: 25),
+
+                  Text(
+                    "Recommended for You",
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  ),
+
+                  SizedBox(height: 12),
+
+                  SizedBox(
+                    height: 190,
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        // Product List
+                        ListView.builder(
+                          controller: _recommendedController,
+                          scrollDirection: Axis.horizontal,
+                          padding: EdgeInsets.symmetric(horizontal: 30),
+                          itemCount: products.length,
+
+                          itemBuilder: (context, index) {
+                            final product = products[index];
+                            return Container(
+                              width: 145,
+                              margin: EdgeInsets.only(right: 12),
+                              padding: EdgeInsets.all(10),
+
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(12),
+                                border: Border.all(color: Color(0xFFEAF1FA)),
+                              ),
+
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Expanded(
+                                    child: ClipRRect(
+                                      borderRadius: BorderRadius.circular(10),
+                                      child: Image.network(
+                                        product.image,
+                                        width: double.infinity,
+                                        fit: BoxFit.contain,
+                                      ),
                                     ),
                                   ),
-                                ),
 
-                                SizedBox(height: 8),
+                                  SizedBox(height: 8),
 
-                                Text(
-                                  names[index],
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.bold,
+                                  Text(
+                                    product.name,
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.bold,
+                                    ),
                                   ),
-                                ),
 
-                                SizedBox(height: 5),
+                                  SizedBox(height: 5),
 
-                                Text(
-                                  prices[index],
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: Colors.blue,
-                                    fontWeight: FontWeight.bold,
+                                  Text(
+                                    product.price,
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      color: Colors.blue,
+                                      fontWeight: FontWeight.bold,
+                                    ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
+                            );
+                          },
+                        ),
+
+                        Positioned(
+                          left: 0,
+                          child: IconButton(
+                            onPressed: () {
+                              scrollRecommended(-160);
+                            },
+                            icon: Icon(
+                              Icons.arrow_back_ios,
+                              size: 16,
+                              color: Color(0xFF1764C0),
                             ),
-                          );
-                        },
-                      ),
-
-                      Positioned(
-                        left: 0,
-                        child: IconButton(
-                          onPressed: () {
-                            scrollRecommended(-160);
-                          },
-                          icon: Icon(
-                            Icons.arrow_back_ios,
-                            size: 16,
-                            color: Color(0xFF1764C0),
-                          ),
-                          style: IconButton.styleFrom(
-                            backgroundColor: Colors.white,
+                            style: IconButton.styleFrom(
+                              backgroundColor: Colors.white,
+                            ),
                           ),
                         ),
-                      ),
 
-                      Positioned(
-                        right: 0,
-                        child: IconButton(
-                          onPressed: () {
-                            scrollRecommended(160);
-                          },
-                          icon: Icon(
-                            Icons.arrow_forward_ios,
-                            size: 16,
-                            color: Color(0xFF1764C0),
-                          ),
-                          style: IconButton.styleFrom(
-                            backgroundColor: Colors.white,
+                        Positioned(
+                          right: 0,
+                          child: IconButton(
+                            onPressed: () {
+                              scrollRecommended(160);
+                            },
+                            icon: Icon(
+                              Icons.arrow_forward_ios,
+                              size: 16,
+                              color: Color(0xFF1764C0),
+                            ),
+                            style: IconButton.styleFrom(
+                              backgroundColor: Colors.white,
+                            ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
-      ),
+
+        1 => CategoryPage(),
+        _ => Center(child: Text("Page coming soon")),
+      
+      },
 
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: selectedIndex,
