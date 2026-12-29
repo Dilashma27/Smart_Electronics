@@ -14,8 +14,7 @@ class _SplashPageState extends State<SplashPage> {
     super.initState();
 
     Future.delayed(const Duration(seconds: 5), (){
-      // if(!mounted) return;
-
+      
       Navigator.pushReplacement(context,
        MaterialPageRoute(builder: (context) => const OnboardingPage(),
        ),
@@ -25,6 +24,7 @@ class _SplashPageState extends State<SplashPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color.fromARGB(255, 50, 105, 200),
+      
 
       body: SafeArea(
         child: Center(
