@@ -3,6 +3,7 @@ import 'package:smart_electronics/models/product_model.dart';
 import 'package:smart_electronics/pages/cart_page.dart';
 import 'package:smart_electronics/pages/category_page.dart';
 import 'package:smart_electronics/pages/gridview_page.dart';
+import 'package:smart_electronics/pages/login_page.dart';
 
 class UserdashboardPage extends StatefulWidget {
   const UserdashboardPage({super.key});
@@ -116,47 +117,54 @@ class _UserdashboardPageState extends State<UserdashboardPage> {
                 children: [
                   Row(
                     children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              "SMART ELECTRONICS",
-                              style: TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.bold,
-                                color: Color(0xFF1764C0),
-                              ),
+                      IconButton(
+                        onPressed: () {
+                          Navigator.pushReplacement(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => LoginPage(),
                             ),
+                          );
+                        },
+                        icon: Icon(Icons.arrow_back, size: 18),
+                        color: Color(0xFF1764C0),
+                       
+                      ),
 
-                            SizedBox(height: 5),
-
-                            Text(
-                              "Hi Dilashma",
-                              style: TextStyle(
-                                fontSize: 21,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-
-                            SizedBox(height: 5),
-
-                            Text(
-                              "What smart devices are you looking for today?",
-                              style: TextStyle(fontSize: 12),
-                            ),
-                          ],
+                      Text(
+                        "SMART ELECTRONICS",
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold,
+                          color: Color(0xFF1764C0),
                         ),
                       ),
+
+                      Spacer(),
+
                       ClipOval(
                         child: Image.asset(
                           'assets/images/img1.jpg',
-                          width: 46,
-                          height: 46,
+                          width: 42,
+                          height: 42,
                           fit: BoxFit.cover,
                         ),
                       ),
                     ],
+                  ),
+
+                  SizedBox(height: 12),
+
+                  Text(
+                    "Hi Dilashma",
+                    style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold),
+                  ),
+
+                  SizedBox(height: 5),
+
+                  Text(
+                    "What smart devices are you looking for today?",
+                    style: TextStyle(fontSize: 12),
                   ),
 
                   SizedBox(height: 20),
@@ -331,12 +339,9 @@ class _UserdashboardPageState extends State<UserdashboardPage> {
           ),
         ),
 
-        1 => CategoryPage(
-          onAddToCart: addToCart,
-        ),
+        1 => CategoryPage(onAddToCart: addToCart),
         2 => CartPage(cartItems: cartItems),
         _ => Center(child: Text("Page coming soon")),
-      
       },
 
       bottomNavigationBar: BottomNavigationBar(
