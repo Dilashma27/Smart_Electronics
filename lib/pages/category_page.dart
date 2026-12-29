@@ -3,8 +3,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:smart_electronics/models/product_model.dart';
 
 class CategoryPage extends StatefulWidget {
-  const CategoryPage({super.key});
+  final Function(ProductModel) onAddToCart;
 
+  const CategoryPage({
+    super.key,
+    required this.onAddToCart,
+  });
   @override
   State<CategoryPage> createState() => _CategoryPageState();
 }
@@ -252,6 +256,7 @@ final List<ProductModel> products = [
                               ),
                               child: IconButton(
                                 onPressed: () {
+                                  widget.onAddToCart(product);
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     SnackBar(
                                       content: Text(

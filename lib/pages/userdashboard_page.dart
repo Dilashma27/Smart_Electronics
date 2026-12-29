@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:smart_electronics/models/product_model.dart';
+import 'package:smart_electronics/pages/cart_page.dart';
 import 'package:smart_electronics/pages/category_page.dart';
 import 'package:smart_electronics/pages/gridview_page.dart';
 
@@ -14,6 +15,14 @@ class _UserdashboardPageState extends State<UserdashboardPage> {
   int selectedIndex = 0;
 
   final ScrollController _recommendedController = ScrollController();
+
+  List<ProductModel> cartItems = [];
+
+  void addToCart(ProductModel product) {
+    setState(() {
+      cartItems.add(product);
+    });
+  }
 
   void changePage(int index) {
     setState(() {
@@ -322,7 +331,10 @@ class _UserdashboardPageState extends State<UserdashboardPage> {
           ),
         ),
 
-        1 => CategoryPage(),
+        1 => CategoryPage(
+          onAddToCart: addToCart,
+        ),
+        2 => CartPage(cartItems: cartItems),
         _ => Center(child: Text("Page coming soon")),
       
       },
